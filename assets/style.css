@@ -348,6 +348,53 @@ h1 {
   font-size: clamp(28px, 5.6vw, 50px);
 }
 
+/* ---------- hero CTA (above the fold) ---------- */
+
+.hero-cta {
+  margin-top: 22px;
+}
+
+.btn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 430px;
+  min-height: 54px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -16px rgba(30, 27, 22, 0.65);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-top:hover {
+  background: #332d24;
+  transform: translateY(-1px);
+}
+
+.btn-top .arrow {
+  flex: none;
+  font-size: 18px;
+  line-height: 1;
+  color: #d9a983;
+}
+
+.hero-cta-fine {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
 /* ---------- sections ---------- */
 
 .section {
@@ -1095,6 +1142,11 @@ tbody tr:last-child td {
   .guide-hero h1 {
     font-size: 25px;
   }
+
+  .btn-top {
+    padding: 12px 18px;
+    font-size: 15px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1115,7 +1167,8 @@ tbody tr:last-child td {
   }
 
   .nav,
-  .btn {
+  .btn,
+  .btn-top {
     display: none;
   }
 

@@ -23,6 +23,7 @@
 - 최상단 고지 문구(첫 번째 표시 요소): `이 포스팅은 마케팅이즈 이벤트 참여를 위해 작성되었습니다.`
 - 하단 제휴·대가 안내: 디비디비딥 제휴 마케팅 활동, 상담 승인 시 (주)마케팅이즈 수수료 지급, 이용자 추가 비용 없음, 개인정보 제공처 명시.
 - 각 CTA 링크: `target="_blank" rel="sponsored nofollow noopener"`, CTA 바로 아래에도 제휴 고지.
+- 3개 가이드 페이지는 히어로 영역(모바일 390px 첫 화면, 스크롤 없이 보임)에 상단 CTA 버튼(`class="btn-top"`)과 바로 아래 작은 문구 `제휴 링크 · 상담 승인 시 수수료 지급 (이용자 추가 비용 없음)`을 두고, 하단 CTA(`class="btn"`)도 그대로 유지합니다. 상단 버튼 문구: 포장이사 `무료 견적 바로 확인하기 →`, 커튼 `무료 상담·견적 확인하기 →`, 소형이사 `소형이사 무료 견적 확인하기 →`. 링크 URL 텍스트는 화면에 노출하지 않습니다.
 - 사전 검수(소재 공유)가 필요하거나 채널이 제한된 캠페인, 별도 카탈로그 사이트 관련 내용·링크 없음.
 - 금지된 모델(배우) 이미지·이름 없음 (이미지 자체가 0개인 순수 CSS/HTML 사이트).
 - 캠페인 규칙을 사용자 눈높이로 안내:
@@ -60,7 +61,7 @@ gh api -X POST repos/dkfqleldh4-prog/living-guide/pages \
 - 배포 후 확인: `https://dkfqleldh4-prog.github.io/living-guide/` , `/moving.html` , `/curtain.html` , `/small-moving.html`
 - 상대 경로만 사용하므로 프로젝트 하위 경로(`/living-guide/`)에서도 그대로 동작합니다.
 - 배포 후 `work/cpa/promo-kit/` 의 `{{GUIDE_SITE_URL}}` 자리표시자를 위 주소로 바꿔 핀·블로그·쓰레드에 사용합니다.
-- 나중에 링크를 바꾸려면 각 HTML의 `class="btn" href="..."` 세 곳만 수정하면 됩니다.
+- 나중에 링크를 바꾸려면 각 HTML의 `class="btn-top" href="..."`(상단)과 `class="btn" href="..."`(하단) — 페이지당 2곳, 총 6곳 — 을 수정하면 됩니다.
 
 ## 자동 검증
 
@@ -73,5 +74,5 @@ export LD_LIBRARY_PATH=/workspace/.pw-sysroot/usr/lib/x86_64-linux-gnu:/workspac
 python3 work/cpa/guide-site/qa/verify.py
 ```
 
-검사 항목: 페이지 상태 200, 실패 요청·콘솔 오류 0, 내부 링크·자산 존재, 최상단 고지 문구 일치, 하단 제휴 고지, CTA URL·rel·target, 320/360/390/768/1280px 가로 오버플로 없음, 체크리스트 10개 토글·진행률·새로고침 후 유지, 한국어 렌더링.
+검사 항목: 페이지 상태 200, 실패 요청·콘솔 오류 0, 내부 링크·자산 존재, 최상단 고지 문구 일치, 하단 제휴 고지, CTA URL·rel·target, 상단 히어로 CTA(문구·URL·rel·target·390x844 첫 화면 안에 표시·바로 아래 제휴 문구·원본 URL 텍스트 비노출), 320/360/390/768/1280px 가로 오버플로 없음, 체크리스트 10개 토글·진행률·새로고침 후 유지, 한국어 렌더링.
 결과: `qa-report.json` (2026-12-20 기준 **4/4 PASS**).
